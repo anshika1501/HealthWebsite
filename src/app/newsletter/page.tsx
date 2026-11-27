@@ -9,9 +9,9 @@ import {
   Sparkles,
   BookOpen,
   ShieldCheck,
-  X,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { NewsletterSuccessModal } from "@/components/shared/NewsletterSuccessModal";
 
 const topics = [
   "Skin & Hair Care",
@@ -23,72 +23,9 @@ const topics = [
   "Editorial Deep-Dives",
 ];
 
-function SuccessModal({ onClose }: { onClose: () => void }) {
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="success-modal-title"
-    >
-      {/* Overlay */}
-      <div
-        className="absolute inset-0 bg-[#202B25]/60 backdrop-blur-sm"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      {/* Panel */}
-      <div className="relative w-full max-w-md rounded-2xl bg-[#FAFAF7] p-8 shadow-2xl ring-1 ring-[#E5EAE5]">
-        <button
-          onClick={onClose}
-          className="absolute right-4 top-4 rounded-full p-1.5 text-[#6B756E] transition-colors hover:bg-[#EAF1EB] hover:text-[#174D3A]"
-          aria-label="Close confirmation dialog"
-        >
-          <X className="h-4 w-4" aria-hidden="true" />
-        </button>
-
-        <div className="flex flex-col items-center text-center">
-          <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF1EB]">
-            <CheckCircle2 className="h-8 w-8 text-[#174D3A]" aria-hidden="true" />
-          </div>
-
-          <h2
-            id="success-modal-title"
-            className="text-2xl font-semibold tracking-tight text-[#202B25]"
-          >
-            You&rsquo;re subscribed!
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#6B756E]">
-            Welcome to the {siteConfig.name} newsletter. Watch your inbox for
-            thoughtful, evidence-informed content — no spam, unsubscribe
-            anytime.
-          </p>
-
-          <div className="mt-6 w-full space-y-2">
-            <Link
-              href="/blogs"
-              onClick={onClose}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#174D3A] px-6 py-3 text-sm font-semibold text-[#FAFAF7] transition-colors hover:bg-[#123D2E]"
-            >
-              Browse our latest articles
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <button
-              onClick={onClose}
-              className="w-full rounded-full border border-[#E5EAE5] px-6 py-3 text-sm font-medium text-[#6B756E] transition-colors hover:border-[#789B83] hover:text-[#174D3A]"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function NewsletterPage() {
   const [email, setEmail] = useState("");
+  const [submittedEmail, setSubmittedEmail] = useState("");
   const [name, setName] = useState("");
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
@@ -116,8 +53,9 @@ export default function NewsletterPage() {
 
     setLoading(true);
     // Simulate async submission
-    await new Promise((resolve) => setTimeout(resolve, 1200));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
     setLoading(false);
+    setSubmittedEmail(email.trim());
     setShowModal(true);
 
     // Reset form
@@ -128,7 +66,11 @@ export default function NewsletterPage() {
 
   return (
     <>
-      {showModal && <SuccessModal onClose={() => setShowModal(false)} />}
+      <NewsletterSuccessModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        email={submittedEmail}
+      />
 
       <div className="min-h-screen bg-[#FAFAF7]">
         {/* Page hero */}

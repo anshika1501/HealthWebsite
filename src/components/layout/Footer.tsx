@@ -4,10 +4,13 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Leaf, Mail, MapPin, Phone, CheckCircle2 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { NewsletterSuccessModal } from "@/components/shared/NewsletterSuccessModal";
 
 export function Footer() {
   const [email, setEmail] = useState("");
+  const [submittedEmail, setSubmittedEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "error" | "success">("idle");
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   function handleSubscribe(e: React.FormEvent) {
     e.preventDefault();
@@ -16,7 +19,9 @@ export function Footer() {
       setStatus("error");
       return;
     }
+    setSubmittedEmail(trimmed);
     setStatus("success");
+    setIsModalOpen(true);
     setEmail("");
   }
 
@@ -233,6 +238,12 @@ export function Footer() {
           </div>
         </div>
       </div>
+
+      <NewsletterSuccessModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        email={submittedEmail}
+      />
     </footer>
   );
 }
